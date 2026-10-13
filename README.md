@@ -75,10 +75,14 @@ Each ending is recorded with its own reason (`answered`, `no_answer`, `max_turns
 8 test questions, each checked by hand against the documents, in
 [`evals/cases.jsonl`](evals/cases.jsonl). Each ran 3 times per model:
 
-| Model | Right answer | Right citations | Cost per question |
-|---|---|---|---|
-| Sonnet 5.5 (default) | 24/24 | 24/24 | $0.03 |
-| Opus 5.5 | 24/24 | 23/24 | $0.10 |
+| Model | Right answer | Right citations | Cost per question (cached) | Cost per question (uncached) |
+|---|---|---|---|---|
+| Sonnet 5.5 (default) | 24/24 | 24/24 | $0.03 | $0.08 |
+| Opus 5.5 | 24/24 | 23/24 | $0.10 | $0.23 |
+
+Costs are averages over the 3 runs per model. Cached costs use actual billing, where
+later questions reuse the prompt prefix that earlier runs cached. Uncached costs
+charge every input token at full price.
 
 Opus was no more accurate and cost about 3 times as much. Its one miss cited the right
 lines under a broader label (`§7.06` instead of `§7.06(a)`).
@@ -110,7 +114,7 @@ ending September 30, 2020?":
 
 - **Success:** [transcript](runs/2026-10-12T20-21-38Z-ask-e4248a.jsonl),
   [answer](outputs/2026-10-12T20-21-38Z-ask-e4248a/answer.json). Answers "not tested"
-  from Amendment No. 1, in 5 steps for $0.06. Its first answer was rejected for a
+  from Amendment No. 1, in 5 steps for $0.06 (cached). Its first answer was rejected for a
   wrong citation, and it fixed it.
 - **Failure:** [transcript](runs/2026-10-12T18-51-25Z-ask-7f6c20.jsonl),
   [answer](outputs/2026-10-12T18-51-25Z-ask-7f6c20/answer.json). Right conclusion,
